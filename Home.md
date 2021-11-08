@@ -8,3 +8,4 @@ Welkom op de Wiki van mijn Frontend-Data project
 Vind [hier](https://github.com/samclarkb/Frontend-Data/wiki/Notities) al mijn extra onderzoek naar onderwerpen die te maken hebben met Frontend-Data
 
 ## Evaluatie
+[Hier](https://github.com/samclarkb/Frontend-Data/wiki/Evaluatie) omschrijf ik hoe ik het vak heb ervaren
