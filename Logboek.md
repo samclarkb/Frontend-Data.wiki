@@ -4,7 +4,19 @@ Op de eerste dag ben ik gelijk begonnen aan mijn Github Repo. Ik merkte tijdens 
 Vincent begon de dag met een korte uitleg over SVG's. Door de vakken die ik hiervoor heb gehad op CMD, was ik was al bekend met wat een SVG is. Vincent vertelde ons dat het handig is om zelf al wat onderzoek te doen naar D3, dus dat heb ik gedaan. [Hier](https://github.com/samclarkb/Frontend-Data/wiki/Notities#d3) vind je al mijn bevindingen over D3.
 
 ## Dag 2 (09/11/21):
-Vandaag was voor mij de eerste echte kennismaking van D3. Robert begon de dag met een uitleg over wat het vak Frontend-data inhoud en  
+Vandaag was voor mij de eerste echte kennismaking van D3. Robert begon de dag met een uitleg over wat het vak Frontend-data inhoud en 
+
+```js
+<head> 
+  <script src="./test.js"></script>
+</head>
+```
+
+```js
+<body>
+  <script src="./test.js"></script>
+</body>
+```
 
 ## Dag 3 (10/11/21):
 
