@@ -1,4 +1,7 @@
 ## Dag 1 (08/11/21):
+Op de eerste dag ben ik gelijk begonnen aan mijn Github Repo. Ik merkte tijdens het vorige vak dat hier best veel werk/tijd in zit en je hier niet te laat mee moet beginnen. Daarom heb ik besloten om vandaag mijn Readme en mijn wiki structuur te geven. Ik heb ook mijn project gelinkt met mijn Github repository.
+
+Vincent begon de dag met een korte uitleg over SVG's. Door de vakken die ik hiervoor heb gehad op CMD, was ik was al bekend met wat een SVG is. Vincent vertelde ons dat het handig is om zelf al wat onderzoek te doen naar D3, dus dat heb ik gedaan. [Hier](https://github.com/samclarkb/Frontend-Data/wiki/Notities#d3) vind je al mijn bevindingen over D3.
 
 ## Dag 2 (09/11/21):
 
