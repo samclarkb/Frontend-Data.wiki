@@ -23,6 +23,12 @@ Vandaag was voor mij de eerste echte kennismaking van D3. Robert begon de dag me
 xscale.domain([0, d3.max(new_data.artists.artist, d => +d.playcount)])
 ```
 ![Verbeterde versie](https://github.com/samclarkb/Frontend-Data/blob/main/images/CorrectD3.png)
+
+```js
+new_data.artists.artist.sort(function (a, b) {
+		return b.playcount - a.playcount
+	})
+```
 ## Dag 3 (10/11/21):
 
 ## Dag 4 (11/11/21):
