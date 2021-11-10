@@ -37,6 +37,26 @@ new_data.artists.artist.sort(function (a, b) {
 
 Vandaag was een goede dag. Ik heb voor het eerst code geschreven met D3 en er staat al iets wat ik voorheen niet kon. Ik merk dat het vak Functional Programming mij erg goed heeft gedaan. Ik heb het gevoel dat ik alles nu wat sneller doorheb dan voorheen. Ik merk ook dat het zoeken op stackoverflow en google door Functional Programming een stuk smoother gaat.   Het plan voor morgen is om een filter te maken voor de grafiek.
 ## Dag 3 (10/11/21):
+Vandaag verliep erg moeizaam. het plan voor vandaag was om een filter functie te schrijven voor de bar chart die ik gister gemaakt heb. het idee van de filter functie is dat je kan kiezen of tussen het totale aantal streams of het totaal aantal verschillende luisteraars per artiest.
+
+ik ben begonnen met een filter te bouwen die filtert op een absoluut getal. Ik ging er ervan uit dat de onderstaande code ervoor zou zorgen dat wanneer je op de filter drukt, je de artiest zou zien die 540850211 aantal totale streams heeft. Helaas was dit niet het geval.
+``` js
+const filtered_data = data.filter(d => +d.playcount === '540850211')
+```
+Na lang lopen kloten ben ik naar Vincent gegaan om te vragen wat er nou mis was met mijn code. Vincent had er ook erg veel moeite mee en kwam er niet snel uit. Hij gaf uiteindelijk als tip mee dat ik de _update_ functie toe pas op een niet bestaand object. Het probleem zat hem uiteindelijk in het ophalen van de data. 
+```js
+d3.json(
+	'http://ws.audioscrobbler.com/2.0/?method=chart.gettopartists&limit=10&api_key=05064fdc55f8c3320ca9ed2c12ae1fa4&artist?&format=json'
+).then(json => {
+	data = json
+
+	update(data)
+})
+```
+Ik heb dit opgelost door het pad van de json file aan te passen.
+``` js
+data = json.artists.artist
+```
 
 ## Dag 4 (11/11/21):
 
