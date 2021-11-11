@@ -59,6 +59,65 @@ data = json.artists.artist
 ```
 
 ## Dag 4 (11/11/21):
+Robert begon vandaag de dag met een presentatie over Transities. Na de uitleg ben ik gelijk begonnen met toepassen van transities op mijn bar chart. Hier onder zie je een voorbeeld van wat ik heb toe gepast. De transition wordt in het onderstaande voorbeeld alleen toegepast op de x as. Dit komt doordat de transition wordt toegepast op de attributes die na de transition declaration staan. En in dit geval is dat alleen de X as. Dit heb ik expres gedaan omdat ik het er zo mooier uit vind zien.
+```js
+rect
+.attr('width', d => yscale(d.name))
+.transition()
+.duration(800)
+.ease(d3.easePoly)
+.delay((d, i) => {
+	return i * 200
+})
+.attr('width', d => xscale(d.playcount))
+```
+Nu ik het voor elkaar heb gekregen om de vormen mooi te laten animeren, wil ik ook dat de waardes van de x en de y as mee animeren. Met de onderstaande code zorg ik ervoor dat ik de x en de y as een transitie hebben. Ik heb ze de zelfde value's mee gegeven, zodat ze tegelijk verlopen met de vormen
+``` js
+g_xaxis.transition().duration(800).ease(d3.easePoly).call(xaxis)
+g_yaxis.transition().duration(800).ease(d3.easePoly).call(yaxis)
+```
+Het is me ook gelukt om de filter functie te maken. In de onderstaande code geef ik aan welke data de functie moet halen uit de Json. Omdat ik drie filters heb, heb ik deze functie drie keer in mijn code staan. Ze hebben alle drie natuurlijk wel andere waardes.
+```js
+function average(data) {
+data.sort(function (a, b) {
+	return b.playcount / b.listeners - a.playcount / a.listeners
+})
+xscale.domain([0, d3.max(data, d => +d.playcount / d.listeners)])
+yscale.domain(data.map(d => d.name))
+g_xaxis.transition().duration(800).ease(d3.easePoly).call(xaxis)
+g_yaxis.transition().duration(800).ease(d3.easePoly).call(yaxis)
+const rect = g
+	.selectAll('rect')
+	.data(data, d => d.name)
+	.join(
+		enter => {
+			const rect_enter = enter.append('rect').attr('x', 0)
+			rect_enter.append('title')
+			return rect_enter
+		},
+		update => update,
+		exit => exit.remove()
+	)
+rect.attr('height', yscale.bandwidth())
+	.transition()
+	.duration(800)
+	.ease(d3.easePoly)
+	.attr('y', d => yscale(d.name))
+	.attr('width', d => xscale(d.playcount / d.listeners))
+}
+```
+Hier onder geef ik aan dat er tijdens een _on change_ event andere data moet weergegeven worden. Iedere _on change_ functie is gekoppeld aan een radio button. Deze functie heb ik ook helaas drie keer moeten schrijven. Ik ben mij ervan bewust dat dit niet functional programming is en dat ik dit in de aankomende dagen nog moet aanpassen.
+```js
+d3.select('#average').on('change', function () {
+	const checked = d3.select(this).property('checked')
+	if (checked === true) {
+		average(data) 
+	} else {
+		update(data) 
+	}
+})
+```
+De code die ik gisteren en vandaag heb geschreven doet in grote lijnen wat ik het wil. Er wordt een bar chart weergegeven met de drie verschillende filter opties en een mooie transitie. De aankomende dagen rest mij de code om te zetten naar  functional programming. Ik heb nu heel veel en relatief 'lelijke' code geschreven. Mijn doel is om de code die ik nu heb om te zetten naar minder regels code. Hoe ik dat ga doen weet ik op het moment nog niet, maar daar ga ik de aankomende dagen achter komen.
 
 ## Dag 5 (12/11/21):
 
