@@ -121,6 +121,25 @@ De code die ik gisteren en vandaag heb geschreven doet in grote lijnen wat ik he
 
 ## Dag 5 (12/11/21):
 
+```js
+d3.selectAll('#filter').on('change', function () {
+	const checked = d3.select(this).property('checked')
+	if (checked === true) {
+		if (d3.select(this).node().value === 'streams') {
+			update(data)
+		}
+		if (d3.select(this).node().value === 'listeners') {
+			filtered_data(data)
+		}
+		if (d3.select(this).node().value === 'average') {
+			average(data)
+		}
+	} else {
+		update(data)
+	}
+})
+```
+
 ## Dag 6 (15/11/21):
 
 ## Dag 7 (16/11/21):
