@@ -120,7 +120,8 @@ d3.select('#average').on('change', function () {
 De code die ik gisteren en vandaag heb geschreven doet in grote lijnen wat ik het wil. Er wordt een bar chart weergegeven met de drie verschillende filter opties en een mooie transitie. De aankomende dagen rest mij de code om te zetten naar  functional programming. Ik heb nu heel veel en relatief 'lelijke' code geschreven. Mijn doel is om de code die ik nu heb om te zetten naar minder regels code. Hoe ik dat ga doen weet ik op het moment nog niet, maar daar ga ik de aankomende dagen achter komen.
 
 ## Dag 5 (12/11/21):
-
+Zoals gepland ben ik de dag begonnen met mijn code meer functional te schrijven. In eerste instantie had ik drie verschillende _on change_ statements die alle drie hetzelfde deden. Ik heb nu een _on change_ functie die met een if else statement drie verschillende data ophaalt. Ieder datapunt staat weer gelinkt met een radio button, zodat die data wordt weergegeven wanneer je op een radio button klikt.
+Danny heeft mij hierop gewezen, Thanks Danny!
 ```js
 d3.selectAll('#filter').on('change', function () {
 	const checked = d3.select(this).property('checked')
@@ -139,6 +140,12 @@ d3.selectAll('#filter').on('change', function () {
 	}
 })
 ```
+Nadat ik mijn code weer een stukje meer functional had gemaakt, gaf Suwi een mini lecture over D3. Daarin behandelde hij ook kort de mouseOver en de mouseExist statements. Met deze methodes kan je ervoor zorgen dat wanneer je over een bar  hovert, de specifieke data van die bar wordt weergegeven. Dit leek mij een waardevolle toevoeging, dus ben ik na de mini lecture gaan proberen om het op mijn eigen code toe te passen.
+
+Zoals je in de onderstaande foto kan zien is het mij nog niet gelukt om dit voor elkaar te krijgen. Ik krijg wel een oppervlakte te zien, alleen is het me nog niet gelukt om de data daar aan mee te geven. Ik ben van plan om maandag hiermee verder te gaan.
+![hover state](https://github.com/samclarkb/Frontend-Data/blob/main/images/hoverState.png)
+
+Er was vandaag geen leraar aanwezig. Dit maakte het extra moeilijk om de problemen die we hadden op te lossen. Dit resulteerde erin dat we eerder naar huis zijn gegaan dan normaal. Gelukkig hebben we volgende week nog de hele week om aan onze code te werken.
 
 ## Dag 6 (15/11/21):
 
