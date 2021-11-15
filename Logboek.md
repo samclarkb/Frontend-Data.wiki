@@ -148,6 +148,33 @@ Zoals je in de onderstaande foto kan zien is het mij nog niet gelukt om dit voor
 Er was vandaag geen leraar aanwezig. Dit maakte het extra moeilijk om de problemen die we hadden op te lossen. Dit resulteerde erin dat we eerder naar huis zijn gegaan dan normaal. Gelukkig hebben we volgende week nog de hele week om aan onze code te werken.
 
 ## Dag 6 (15/11/21):
+Na een extra, te vergeefse poging, in het weekend om de tooltip werkend te krijgen, ben ik maandagochtend gelijk naar de docenten gelopen om hulp te vragen. In eerste instantie liep ik naar Vincent met de vraag of hij wist wat er fout ging. Hier kwamen we samen niet uit, dus hebben we vervolgens Suwi om hulp gevraagd. Ik heb een hele lange tijd met Suwi gezeten, maar uiteindelijk is het gelukt om het voor elkaar te krijgen.
+
+De onderstaande code is één van de vele manieren die ik heb uitgeprobeerd om mijn code werkend te krijgen.
+```js
+function onMouseOver(d, i) {
+	d3.select(this).attr('class', 'highlight')
+	d3.select('#tooltip').select('#value').text(i.value)
+	d3.select('#tooltip').classed('hidden', false)
+}
+
+function onMouseOut(d, i) {
+	d3.select(this).attr('class', 'bar')
+	d3.select('#tooltip').classed('hidden', true)
+}
+```
+
+De onderstaande code zorgt ervoor dat de pop up, met daarin de data, meebeweegt met mijn muis. clientX en clientY zijn beide properties in het, in dit geval, mouseMove object. clientX laat zien wat de coördinaat van de X as is en clientY laat zien wat de coördinaat van de Y as is. En met mousemove zorg je ervoor dat de locatie van de muis constant up to date is. In eerste instantie gebruikte ik mouseOver, maar mouseOver geeft slechts de coördinaten van de eerste aanraking tussen de muis en de rectangle.
+``` js
+.on('mousemove', onMouseOver) // Mousemove returnt constant de coördinaten van de muis
+
+const xPosition = d.clientX
+const yPosition = d.clientY
+
+d3.select('#tooltip')
+	.style('left', xPosition + 'px')
+	.style('top', yPosition + 'px')
+```
 
 ## Dag 7 (16/11/21):
 
