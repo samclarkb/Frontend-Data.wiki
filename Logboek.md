@@ -164,6 +164,9 @@ function onMouseOut(d, i) {
 }
 ```
 
+
+
+
 De onderstaande code zorgt ervoor dat de pop up, met daarin de data, meebeweegt met mijn muis. clientX en clientY zijn beide properties in het, in dit geval, mouseMove object. clientX laat zien wat de coördinaat van de X as is en clientY laat zien wat de coördinaat van de Y as is. En met mousemove zorg je ervoor dat de locatie van de muis constant up to date is. In eerste instantie gebruikte ik mouseOver, maar mouseOver geeft slechts de coördinaten van de eerste aanraking tussen de muis en de rectangle.
 ``` js
 .on('mousemove', onMouseOver) // Mousemove returnt constant de coördinaten van de muis
@@ -175,6 +178,8 @@ d3.select('#tooltip')
 	.style('left', xPosition + 'px')
 	.style('top', yPosition + 'px')
 ```
+
+De aankomende dagen staan in het teken van het refacteren van mijn code. Mijn code is nu erg lang en het heeft vrij weinig te maken met functional programming. 
 
 ## Dag 7 (16/11/21):
 
