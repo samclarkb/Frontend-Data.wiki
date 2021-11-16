@@ -201,6 +201,20 @@ De aankomende dagen staan in het teken van het refacteren van mijn code. Mijn co
 
 ## Dag 7 (16/11/21):
 
+```js
+if (selection === 'playcount') {
+		d3.select('#value').text(`${Math.round(toolTipValue)} totaal aantal streams `)
+	}
+	if (selection === 'listeners') {
+		d3.select('#value').text(`${Math.round(toolTipValue)} aantal verschillende luisteraars `)
+	}
+	if (selection === 'average') {
+		d3.select('#value').text(
+			`${Math.round(toolTipValue)} gemiddeld aantal streams per luisteraar`
+		)
+	}
+```
+
 ## Dag 8 (17/11/21):
 
 ## Dag 9 (18/11/21):
