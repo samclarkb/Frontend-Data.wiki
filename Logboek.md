@@ -200,13 +200,13 @@ d3.select('#tooltip')
 De aankomende dagen staan in het teken van het refacteren van mijn code. Mijn code is nu erg lang en het heeft vrij weinig te maken met functional programming. 
 
 ## Dag 7 (16/11/21):
-
+Tot mijn teleurstelling was er vandaag geen leraar aanwezig vandaag op school. Toch heb ik besloten om naar school te gaan om daar verder te werken aan mijn project. Ik ben begonnen met het ervoor zorgen dat de tekst binnen de pop up dynamisch is. Ik wilde voor iedere filter een apart stukje tekst hebben. de onderstaande code heb ik toegepast om dit voor elkaar te krijgen.
 ```js
 if (selection === 'playcount') {
-		d3.select('#value').text(`${Math.round(toolTipValue)} totaal aantal streams `)
+		d3.select('#value').text(`${(toolTipValue)} totaal aantal streams `)
 	}
 	if (selection === 'listeners') {
-		d3.select('#value').text(`${Math.round(toolTipValue)} aantal verschillende luisteraars `)
+		d3.select('#value').text(`${(toolTipValue)} aantal verschillende luisteraars `)
 	}
 	if (selection === 'average') {
 		d3.select('#value').text(
@@ -214,6 +214,10 @@ if (selection === 'playcount') {
 		)
 	}
 ```
+
+Hierna ben ik begonnen met het refacteren 
+
+Tijdens het reafcteren kwam ik erachter dat ik erg weinig code comments had geschreven. Dit zorgde ervoor dat zelfs ik af en toe de weg binnen mijn eigen code kwijt was. Toen ik dit merkte ben ik gelijk code comments gaan toevoegen. Ik heb ervoor gekozen om ze in het Nederlands te schrijven, zodat ik het beter snap. Tijdens het schrijven van de code comments heb ik ook alle functions vertaald naar het Nederlands om mijn code zo consistent mogelijk te houden.
 
 ## Dag 8 (17/11/21):
 
