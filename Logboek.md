@@ -163,6 +163,24 @@ function onMouseOut(d, i) {
 	d3.select('#tooltip').classed('hidden', true)
 }
 ```
+Het voornaamste probleem was dat ik een tweede value was vergeten mee te geven binnen de parameters van de mouseOver function. Blijkbaar is de eerste value binnen de parameter het mouseOver object. Dit object beschikt over data die de activiteiten van de muis betreft. Denk bijvoorbeeld aan de X en de Y as van de muis. Maar om toegang te krijgen tot mijn dataset moet ik dus een tweede value binnen de parameter meegeven en dat wist ik niet. In de onderstaande code zie je hoe ik het heb opgelost.
+
+```js
+function onMouseOver(d, data) {
+	let toolTipValue
+
+	if (selection === 'average') {
+		toolTipValue = data.playcount / data.listeners
+	} else {
+		toolTipValue = data[selection]
+	}
+
+	d3.select(this).attr('class', 'highlight')
+	d3.select('#tooltip').classed('hidden', false)
+	d3.select('#name').text(`${data.name} heeft `)
+	d3.select('#value').text(`${Math.round(toolTipValue)} aantal streams `)
+}
+```
 
 
 
