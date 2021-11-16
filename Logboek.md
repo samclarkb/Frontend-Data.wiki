@@ -204,5 +204,3 @@ De aankomende dagen staan in het teken van het refacteren van mijn code. Mijn co
 ## Dag 8 (17/11/21):
 
 ## Dag 9 (18/11/21):
-
-## Dag 10 (19/11/21):
