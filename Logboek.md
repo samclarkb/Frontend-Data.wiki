@@ -215,7 +215,21 @@ if (selection === 'playcount') {
 	}
 ```
 
-Hierna ben ik begonnen met het refacteren 
+Hierna ben ik begonnen met het refacteren. Waar ik eerst per filter één lange update functie had staan, heb ik nu maar één update functie staan met verschillende if else statements. Dit zorgt ervoor dat mijn code korter en overzichtelijker is.
+```js
+if (type === 'playcount') {
+		rect.attr('width', d => xscale(d.playcount))
+	}
+	if (type === 'listeners') {
+		rect.attr('width', d => xscale(d.listeners))
+	}
+	if (type === 'average') {
+		rect.attr('width', d => xscale(d.playcount / d.listeners))
+	} else {
+		rect.attr('width', d => xscale(d.playcount))
+	}
+```
+Na het refacteren was ik in eerste instantie opgelucht dat alles het nog deed. Maar het viel me al snel op dat de _listeners_ filter niet meer werd geupdatet. Ik heb echt van alles geprobeerd, maar het is me helaas niet gelukt om dit vandaag op te lossen. Morgen ga ik begin van de dag gelijk naar een leraar toe om hulp te vragen.
 
 Tijdens het reafcteren kwam ik erachter dat ik erg weinig code comments had geschreven. Dit zorgde ervoor dat zelfs ik af en toe de weg binnen mijn eigen code kwijt was. Toen ik dit merkte ben ik gelijk code comments gaan toevoegen. Ik heb ervoor gekozen om ze in het Nederlands te schrijven, zodat ik het beter snap. Tijdens het schrijven van de code comments heb ik ook alle functions vertaald naar het Nederlands om mijn code zo consistent mogelijk te houden.
 
