@@ -33,9 +33,20 @@ d3.select('div')
   .data(dummy_data) // maakt verbinding met de fictieve dataset
   .enter()
   .append('div')
+  .attr('width', data => (data.value)) // Value refereert naar de property binnen het object 
 ```
 
-De _.classed_ methode gebruik je om classes aan te spreken. Stel je hebt een CSS class gemaakt voor bijvoorbeeld een hover statement. Dan kun je deze methode gebruiken om hem aan te spreken. Door middel van true kan je de class zichtbaar maken. Je kan de class ook de value van false meegeven, hiermee zet je de class uit.
+De _.classed_ methode gebruik je om classes aan te spreken. Stel je hebt een CSS class gemaakt voor bijvoorbeeld een hover statement. Dan kun je deze methode gebruiken om hem aan te spreken. Door middel van true kan je de class zichtbaar maken. Je kan de class ook de value van false meegeven, hiermee zet je de class uit. Met de .attr method kan je het geselecteerde element uit de HTML stijlen. Als je bijvoorbeeld een bar chart wilt maken dan wil je dat alle 'bars' zich vormen naar bepaalde data, .attr maakt het mogelijk om dit te doen. In de bovenstaande code zie je een voorbeeld van hoe je breedte aanpast naar de data van de geselecteerde dataset.
+
+In de bovenstaande voorbeelden wordt er een div gebruikt, maar d3.js werkt het beste een SVG. Bij een 'normaal' HTML element manipuleer je de positie met CSS door middel van bijvoorbeeld display: flex. SVG werkt anders, een SVG positioneer je door de X en de Y as in te stellen.Bij default worden SVG's op elkaar gerenderd. Dit wordt gedaan in de linker bovenhoek van het canvas. 
+Dit doe je als volgt:
+
+```js
+const Xscale = d3.scaleBand().rangeRound([0, d3.max]).padding(0.1)
+const Yscale = d3.scaleLinear().domain([0, d3.max])
+```
+
+Met scaleBand() zorg je ervoor dat iedere 'bar' dezelfde breedte heeft. Met rangeRound() bepaal je de range van de X as. door 0 als eerste value mee te geven zeg je dat de range bij 0 moet beginnen. Met d3.max zeg je dat, in dit geval de X as, doorloopt tot de grootste waarde uit de dataset. Mocht je de kleur van een SVG willen veranderen, dan doe je dat met Fill in plaats van background-color. Background-color werkt niet op een SVG. 
 
 
 
