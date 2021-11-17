@@ -11,11 +11,31 @@ d3.select('div') // Selecteert een div uit de HTML
   .text(data => data) // Zet de data in de paragraven 
 ```
 
-Met d3.select kan je ook ID's en classes aanspreken. Door een punt voor de class te zetten spreek je een class aan en door een hashtag voor het ID te zetten spreek je een ID aan. 
+Met d3.select kan je ook ID's en classes aanspreken. Door een punt voor de class te zetten spreek je een class aan en door een hashtag voor het ID te zetten spreek je een ID aan. In de methode .data kun je ook een externe API meegeven.
 ```js
 d3.select('.class')
 d3.select('#ID')
 ```
+
+```js
+// Fictieve dataset 
+const dummy_data = [
+   {id: 'd1', value 10, region 'USA'}
+   {id: 'd2', value 11, region 'Netherlands'}
+   {id: 'd3', value 12, region 'Japan'}
+   {id: 'd4', value 6, region 'China'}
+]
+```
+
+```js 
+d3.select('div') 
+  .classed('container'. true) // hiermee refereer ik naar een CSS class die container heet
+  .data(dummy_data) // maakt verbinding met de fictieve dataset
+  .enter()
+  .append('div')
+```
+
+De _.classed_ methode gebruik je om classes aan te spreken. Stel je hebt een CSS class gemaakt voor bijvoorbeeld een hover statement. Dan kun je deze methode gebruiken om hem aan te spreken. Door middel van true kan je de class zichtbaar maken. Je kan de class ook de value van false meegeven, hiermee zet je de class uit.
 
 
 
