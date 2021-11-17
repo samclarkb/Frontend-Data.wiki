@@ -235,4 +235,6 @@ Tijdens het reafcteren kwam ik erachter dat ik erg weinig code comments had gesc
 
 ## Dag 8 (17/11/21):
 
+Else if
+
 ## Dag 9 (18/11/21):
