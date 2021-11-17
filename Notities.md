@@ -48,6 +48,13 @@ const Yscale = d3.scaleLinear().domain([0, d3.max])
 
 Met scaleBand() zorg je ervoor dat iedere 'bar' dezelfde breedte heeft. Met rangeRound() bepaal je de range van de X as. door 0 als eerste value mee te geven zeg je dat de range bij 0 moet beginnen. Met d3.max zeg je dat, in dit geval de X as, doorloopt tot de grootste waarde uit de dataset. Mocht je de kleur van een SVG willen veranderen, dan doe je dat met Fill in plaats van background-color. Background-color werkt niet op een SVG. 
 
+Met d3.js kun je ook transities toevoegen. Alles wat onder de .transition() method staat wordt geanimeerd. Met de duration() method kan je een bepaalde tijd aan de transitie meegeven. Je kunt ook verschillende easeings meegeven als je dat leuk vind. Zorg er wel voor dat de ease onder de transition() staat en boven het geen wat je wilt animeren.
+```js
+rect.transition() // rect refereert naar de 'bars' in de bar chart
+	.duration(1000) // de transitie duurt één seconde
+	.attr('width', d => xscale(data.value)) // transitie op de X as
+	.attr('y', d => yscale(data.region)) // transitie op de Y as
+```
 
 
 
