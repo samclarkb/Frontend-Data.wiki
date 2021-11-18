@@ -251,3 +251,6 @@ if (type === 'playcount') {
 Omdat de beoordelingsgesprekken al overmorgen zijn, heb ik mijn code vandaag goed doorgenomen zodat ik het goed kan uitleggen tijdens de beoordelingsgesprekken. Aan het einde van de dag heb ik mijn evaluatie betreft het vak geschreven. En ik heb deze avond nog mijn notities verder uitgewerkt. Hier beschrijf ik kort wat ik over D3.js heb geleerd.
 
 ## Dag 9 (18/11/21):
+Ik heb vandaag alle puntjes op de i gezet. Ik heb mijn code consistent gemaakt door overal arrow functions te schrijven i.p.v. reguliere functions. Ik vond dit wel zo netjes omdat ik ook gebruik maak van let en const. Ik heb ook nog een beetje gewerkt aan functional programming. Ik heb mijn functies nu opgedeeld in aparte compartimenten, en deze losse functies roep ik dan weer aan in één update functie.
+
+Ik ben tevreden over wat ik heb geleerd en gemaakt de afgelopen twee weken en ik kijk met een goed gevoel naar morgen. 
