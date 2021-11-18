@@ -234,7 +234,20 @@ Na het refacteren was ik in eerste instantie opgelucht dat alles het nog deed. M
 Tijdens het reafcteren kwam ik erachter dat ik erg weinig code comments had geschreven. Dit zorgde ervoor dat zelfs ik af en toe de weg binnen mijn eigen code kwijt was. Toen ik dit merkte ben ik gelijk code comments gaan toevoegen. Ik heb ervoor gekozen om ze in het Nederlands te schrijven, zodat ik het beter snap. Tijdens het schrijven van de code comments heb ik ook alle functions vertaald naar het Nederlands om mijn code zo consistent mogelijk te houden.
 
 ## Dag 8 (17/11/21):
+Ik ben begin de dag gelijk naar Suwi gegaan om hulp te vragen. Suwi wist het probleem gelukkig al snel op te lossen. Mijn if else statements betreffen allemaal vier uitkomsten. Bij de eerste drie uitkomsten schreef ik een if voor de uitkomst en bij de laatste zette ik else voor de uitkomst. Suwi vertelde dat ik de middelste twee moest vervangen door else if, omdat ze anders niet correct worden uitgevoerd. Als je meerdere if statements onder elkaar zet voert Javascript de laatste uit. Bij else if is dit niet het geval.
 
-Else if
+```js
+if (type === 'playcount') {
+	xscale.domain([0, d3.max(data, d => +d.playcount)])
+} else if (type === 'listeners') {
+	xscale.domain([0, d3.max(data, d => +d.listeners)])
+} else if (type === 'average') {
+	xscale.domain([0, d3.max(data, d => +d.playcount / d.listeners)])
+} else {
+	xscale.domain([0, d3.max(data, d => +d.playcount)])
+}
+```
+
+Omdat de beoordelingsgesprekken al overmorgen zijn, heb ik mijn code vandaag goed doorgenomen zodat ik het goed kan uitleggen tijdens de beoordelingsgesprekken. Aan het einde van de dag heb ik mijn evaluatie betreft het vak geschreven. En ik heb deze avond nog mijn notities verder uitgewerkt. Hier beschrijf ik kort wat ik over D3.js heb geleerd.
 
 ## Dag 9 (18/11/21):
